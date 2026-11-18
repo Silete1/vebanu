@@ -16,42 +16,34 @@ import {
   BufferGeometry,
   CanvasTexture,
   Color,
-  CubeCamera,
   DirectionalLight,
   DoubleSide,
   Float32BufferAttribute,
   Group,
-  HalfFloatType,
   MathUtils,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  NoColorSpace,
   type Object3D,
   PCFSoftShadowMap,
-  PMREMGenerator,
   PerspectiveCamera,
   PlaneGeometry,
   PointLight,
   Points,
   Quaternion,
-  RepeatWrapping,
-  SRGBColorSpace,
   Scene,
   ShaderMaterial,
+  SRGBColorSpace,
   ShadowMaterial,
   type Texture,
-  TextureLoader,
   Vector2,
   Vector3,
-  WebGLCubeRenderTarget,
   type WebGLRenderer,
 } from "three"
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 
-import { bakedMaterial } from "../baked"
 import { type Quality, SIGNAL } from "../data"
+import { clamp01, ease, loadBakedSet, loadTexture, moveAll, placeBakedSet, reflectionProbe, scrollCamera } from "./kit"
 import type { Stage, StageOptions } from "./stage"
 
 const BASE = "/3d/workshops/"
@@ -83,8 +75,6 @@ type Data = {
 }
 
 const mm = (v: number[]) => new Vector3(v[0] / 1000, v[1] / 1000, v[2] / 1000)
-const ease = (x: number) => x * x * (3 - 2 * x)
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
 /** board finishes as the eye reads them (the carcass is white melamine on a plywood/MDF core) */
 const FINISH = { plywood: 0xe8e5de, lacquer: 0xf1e9dc, hdf: 0x6b4a30 } as const
 
@@ -129,28 +119,17 @@ function sheetTexture(data: Data, k: number) {
 }
 
 export async function loadWorkshops(renderer: WebGLRenderer, signal: AbortSignal, q: Quality) {
-  const loader = new TextureLoader()
-  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy())
-  const tex = async (name: string, srgb: boolean, repeat = true) => {
-    const t = await loader.loadAsync(BASE + name)
-    t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace
-    if (repeat) t.wrapS = t.wrapT = RepeatWrapping
-    t.anisotropy = aniso
-    return t
-  }
-  const [data, room, bake, lacAlb, lacNor, lacOrm, anoNor, anoOrm] = await Promise.all([
+  const tex = (name: string, srgb: boolean) => loadTexture(BASE + name, renderer, { srgb, repeat: true })
+  const [data, room, lacAlb, lacNor, lacOrm, anoNor, anoOrm] = await Promise.all([
     fetch(BASE + "workshops.json", { signal }).then((r) => r.json() as Promise<Data>),
-    new GLTFLoader().loadAsync(BASE + "room.glb"),
-    tex(`room-${q}.avif`, true, false),
+    loadBakedSet(BASE, "room", renderer, q),
     tex("lacquer-albedo.webp", true),
     tex("lacquer-normal.webp", false),
     tex("lacquer-orm.webp", false),
     tex("anodised-normal.webp", false),
     tex("anodised-orm.webp", false),
   ])
-  bake.flipY = false // read through glTF UVs
-  bake.needsUpdate = true
-  return { data, room, bake, maps: { lacAlb, lacNor, lacOrm, anoNor, anoOrm } }
+  return { data, room, maps: { lacAlb, lacNor, lacOrm, anoNor, anoOrm } }
 }
 
 type Loaded = Awaited<ReturnType<typeof loadWorkshops>>
@@ -165,29 +144,13 @@ export function createWorkshops(loaded: Loaded, renderer: WebGLRenderer, opts: S
 
   // ------------------------------------------------------------ the baked shop (unlit) and its lights (emissive)
   const roomScene = new Scene()
-  loaded.room.scene.updateMatrixWorld(true)
-  const roomMat = own(bakedMaterial(loaded.bake, data.room.scale))
   const glowMat = own(new MeshBasicMaterial({ color: new Color(0.86, 0.93, 1.0).multiplyScalar(1.6) }))
-  const meshes: Mesh[] = []
-  for (const node of loaded.room.scene.children.slice())
-    node.traverse((o) => {
-      const mesh = o as Mesh
-      if (!mesh.isMesh) return
-      mesh.material = node.name === "Glow" ? glowMat : roomMat
-      meshes.push(mesh)
-    })
-  for (const mesh of meshes) roomScene.attach(mesh)
+  own(placeBakedSet(loaded.room, data.room.scale, roomScene, { glow: glowMat }))
 
   // a cube reflection probe of the baked room (1024), prefiltered: lacquer, mirror and steel reflect the real shop
-  const cubeRT = own(new WebGLCubeRenderTarget(1024, { type: HalfFloatType }))
-  const cubeCam = new CubeCamera(0.05, 60, cubeRT)
-  cubeCam.position.set(0, 1.3, 1.6)
-  cubeCam.update(renderer, roomScene)
-  const pmrem = new PMREMGenerator(renderer)
-  const envRT = own(pmrem.fromCubemap(cubeRT.texture))
-  pmrem.dispose()
+  const envRT = own(reflectionProbe(renderer, roomScene, new Vector3(0, 1.3, 1.6), 1024, 60))
   scene.environment = envRT.texture
-  for (const mesh of meshes) scene.attach(mesh)
+  moveAll(roomScene, scene)
 
   // key light through the high windows; its shadow lands on a catcher over the baked floor
   const sunEl = MathUtils.degToRad(90 - data.shop.sun.elevation_deg)
@@ -486,11 +449,7 @@ export function createWorkshops(loaded: Loaded, renderer: WebGLRenderer, opts: S
 
   // ------------------------------------------------------------ camera: scroll keys, slow drift, parallax
   const camera = new PerspectiveCamera(40, 16 / 10, 0.05, 120)
-  const mirrorX = (v: number[]) => (opts.rtl ? [-v[0], v[1], v[2]] : v)
-  const keys = data.camera.map((k) => ({ at: k.at, pos: mm(mirrorX(k.pos)), target: mm(mirrorX(k.target)), hfov: k.hfov }))
-  const pos = new Vector3()
-  const aim = new Vector3()
-  let aspect = 16 / 10
+  const rig = scrollCamera(camera, data.camera.map((k) => ({ ...k, pos: k.pos.map((v) => v / 1000), target: k.target.map((v) => v / 1000) })), opts.rtl)
   let hovered: Piece | undefined
   const ctrl = new Vector3()
   const q = new Quaternion()
@@ -509,10 +468,7 @@ export function createWorkshops(loaded: Loaded, renderer: WebGLRenderer, opts: S
     // a lit shop next to the moonlit ziggurat: far less exposure (the bake holds real daylight levels)
     exposure: 0.42,
     targets: [...pieces.map((pc) => pc.mesh), ...sheets],
-    resize(w, h) {
-      aspect = w / Math.max(1, h)
-      camera.aspect = aspect
-    },
+    resize: rig.resize,
     describe(o: Object3D) {
       if (o.userData.piece !== undefined) {
         hovered = pieces[o.userData.piece as number]
@@ -527,21 +483,7 @@ export function createWorkshops(loaded: Loaded, renderer: WebGLRenderer, opts: S
     },
     update(progress, time, dt, pointer, pxPerMetre) {
       if (!pointer.inside) hovered = undefined
-      let i = 0
-      while (i < keys.length - 2 && progress > keys[i + 1].at) i++
-      const k0 = keys[i]
-      const k1 = keys[i + 1]
-      const u = ease(clamp01((progress - k0.at) / (k1.at - k0.at)))
-      pos.copy(k0.pos).lerp(k1.pos, u)
-      aim.copy(k0.target).lerp(k1.target, u)
-      const yaw = Math.sin(time * 0.05) * 0.035 + pointer.x * 0.045
-      pos.sub(aim).applyAxisAngle(new Vector3(0, 1, 0), yaw).add(aim)
-      pos.y += -pointer.y * 0.1
-      camera.position.copy(pos)
-      camera.lookAt(aim)
-      const hfov = MathUtils.lerp(k0.hfov, k1.hfov, u)
-      camera.fov = MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(hfov / 2)) / aspect))
-      camera.updateProjectionMatrix()
+      rig.update(progress, time, pointer)
 
       // apart (0.06 -> 0.34), then down onto the sheets (0.4 -> 0.82), one board after another
       const e = ease(clamp01((progress - 0.06) / 0.28))
@@ -576,13 +518,10 @@ export function createWorkshops(loaded: Loaded, renderer: WebGLRenderer, opts: S
       moteMat.uniforms.uTime.value = time
       moteMat.uniforms.uPx.value = pxPerMetre
     },
-    pxPerMetre(height) {
-      return height / (2 * Math.tan(MathUtils.degToRad(camera.fov / 2)))
-    },
+    pxPerMetre: rig.pxPerMetre,
     dispose() {
       for (const o of owned) o.dispose()
       for (const t of Object.values(maps)) (t as Texture).dispose()
-      loaded.bake.dispose()
       renderer.shadowMap.enabled = false
     },
   }
