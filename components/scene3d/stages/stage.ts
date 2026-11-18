@@ -7,9 +7,10 @@ import type { Object3D, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 
 
 import type { Quality } from "../data"
 
-export type StageName = "workshops"
+export type StageName = "workshops" | "office" | "construction"
 
-export type StageOptions = { rtl: boolean; locale: "en" | "ar"; quality: Quality }
+/** `system`: the page's system (a stage shared by several systems, like the office, dresses itself for it) */
+export type StageOptions = { rtl: boolean; locale: "en" | "ar"; quality: Quality; system: string }
 
 export type Pointer = { x: number; y: number; inside: boolean }
 
@@ -33,5 +34,13 @@ export const stages: Record<StageName, (renderer: WebGLRenderer, signal: AbortSi
   workshops: async (renderer, signal, opts) => {
     const m = await import("./workshops")
     return m.createWorkshops(await m.loadWorkshops(renderer, signal, opts.quality), renderer, opts)
+  },
+  office: async (renderer, signal, opts) => {
+    const m = await import("./office")
+    return m.createOffice(await m.loadOffice(renderer, signal, opts.quality, opts.system, opts.locale), renderer, opts)
+  },
+  construction: async (renderer, signal, opts) => {
+    const m = await import("./construction")
+    return m.createConstruction(await m.loadConstruction(renderer, signal, opts.quality), renderer, opts)
   },
 }

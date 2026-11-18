@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { LiveStage } from "@/components/live/live-stage"
 import { JsonLd } from "@/components/seo/json-ld"
-import { RealGallery } from "@/components/story/real-gallery"
+import { REAL_SYSTEM_ID, RealGallery } from "@/components/story/real-gallery"
 import { Chapter, ChapterRail, Story } from "@/components/story/chapter"
 import { CtaBand } from "@/components/story/cta-band"
 import { Faq } from "@/components/story/faq"
@@ -12,6 +12,7 @@ import { SystemCards } from "@/components/story/related"
 import { Road } from "@/components/story/road"
 import { StoryHero } from "@/components/story/story-hero"
 import { getSystem, getSystems, systemSlugs } from "@/lib/content/systems"
+import { realMedia } from "@/lib/content/systems/media"
 import { storyCopy } from "@/lib/content/story-copy"
 import { isLocale, localizedAlternates, localizedPath, locales } from "@/lib/i18n"
 import { orgId, pageGraph } from "@/lib/seo"
@@ -106,7 +107,8 @@ export default async function SystemPage({ params }: PageProps<"/[locale]/system
         <p className="anu-wrap anu-summary__text anu-reveal">{story.summary}</p>
       </section>
 
-      <LiveStage slug={system.slug} locale={locale} {...copy.live} />
+      {/* the 3D stages link to "#from-the-real-system": the real gallery if the system has one, else its live screen */}
+      <LiveStage slug={system.slug} locale={locale} {...copy.live} id={realMedia[system.slug] ? undefined : REAL_SYSTEM_ID} />
 
       <RealGallery slug={system.slug} locale={locale} />
 

@@ -15,7 +15,15 @@ export const systemScenes: Partial<Record<string, SceneName>> = Object.fromEntri
 )
 
 /** Systems with their own scene after the shared opening beat (components/scene3d/stages). */
-export const systemStages: Partial<Record<string, StageName>> = { workshops: "workshops" }
+export const systemStages: Partial<Record<string, StageName>> = {
+  workshops: "workshops",
+  // the office: one stage, dressed per system (its recording on the monitor, its props on the desk)
+  "control-layer": "office",
+  walkthroughs: "office",
+  support: "office",
+  legal: "office",
+  construction: "construction",
+}
 
 /** Systems whose hero poster is rendered from the Sky of Anu scene (an Arabic, mirrored poster exists too). */
 export const skyPosterSlugs = new Set(systemSlugs.filter((slug) => slug !== "twins"))

@@ -9,6 +9,9 @@ const copy: Record<Locale, { kicker: string; title: string; note: string }> = {
   ar: { kicker: "من النظام الحقيقي", title: "ليست صورة توضيحية: هذا هو النظام نفسه.", note: "شاشات وصور من برامج أنو نفسها، على مشاريع تجريبية." },
 }
 
+/** The anchor the 3D stages' screens and units link to ("see the real system"). */
+export const REAL_SYSTEM_ID = "from-the-real-system"
+
 /**
  * Real screens, renders and clips of a system, in a strip that scrolls
  * sideways (native scroll snap) and drifts as the page passes.
@@ -20,7 +23,7 @@ export function RealGallery({ slug, locale }: { slug: string; locale: Locale }) 
   const base = `/media/real/${slug}`
 
   return (
-    <section className="anu-section anu-night anu-real" aria-labelledby="real-title">
+    <section id={REAL_SYSTEM_ID} className="anu-section anu-night anu-real" aria-labelledby="real-title">
       <div className="anu-wrap anu-section-head">
         <p className="anu-kicker">{text.kicker}</p>
         <h2 id="real-title">{text.title}</h2>

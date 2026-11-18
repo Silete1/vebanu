@@ -30,10 +30,11 @@ import type { Quality } from "../data"
 export const ease = (x: number) => x * x * (3 - 2 * x)
 
 /**
- * A stage's exposure (added to the shared mount's, which is Sky of Anu's 2^(0.55 + 0.3)) that matches the view
- * exposure `ev` its Blender poster was rendered with.
+ * A stage's exposure (a factor on the shared mount's, which is Sky of Anu's 2^(0.55 + 0.3)) that matches the view
+ * exposure `ev` its Blender poster was rendered with. The live film (bloom, its contrast curve) reads ~0.4 EV
+ * brighter than Blender's AgX look at the same exposure, measured on the Workshops and office posters.
  */
-export const stageExposure = (ev: number) => 2 ** ev / 2 ** 0.85
+export const stageExposure = (ev: number) => 2 ** (ev - 0.85 - 0.4)
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
 
 const loader = new TextureLoader()

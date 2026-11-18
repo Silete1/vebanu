@@ -43,7 +43,7 @@ import {
 } from "three"
 
 import { type Quality, SIGNAL } from "../data"
-import { clamp01, ease, loadBakedSet, loadTexture, moveAll, placeBakedSet, reflectionProbe, scrollCamera } from "./kit"
+import { clamp01, ease, loadBakedSet, loadTexture, moveAll, placeBakedSet, reflectionProbe, scrollCamera, stageExposure } from "./kit"
 import type { Stage, StageOptions } from "./stage"
 
 const BASE = "/3d/workshops/"
@@ -465,8 +465,8 @@ export function createWorkshops(loaded: Loaded, renderer: WebGLRenderer, opts: S
   return {
     scene,
     camera,
-    // a lit shop next to the moonlit ziggurat: far less exposure (the bake holds real daylight levels)
-    exposure: 0.42,
+    // a lit shop next to the moonlit ziggurat: far less exposure (the bake holds real daylight levels); poster EV 0
+    exposure: stageExposure(0),
     targets: [...pieces.map((pc) => pc.mesh), ...sheets],
     resize: rig.resize,
     describe(o: Object3D) {

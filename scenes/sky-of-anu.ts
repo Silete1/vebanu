@@ -106,7 +106,7 @@ export function mount(box: HTMLElement): () => void {
     let stage: Stage | undefined
     if (links.stage) {
       const locale = document.documentElement.lang.startsWith("ar") ? "ar" : "en"
-      stages[links.stage](renderer, abort.signal, { rtl, locale, quality })
+      stages[links.stage](renderer, abort.signal, { rtl, locale, quality, system: links.focus ?? "" })
         .then((s) => {
           if (disposed) s.dispose()
           else {
