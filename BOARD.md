@@ -37,7 +37,7 @@ https://site.brain.anu.ltd = `pc1/interactive` 83b01fd (release 202611181333-83b
 | **Assets repo** | Forgejo `Silete1/anu-web-assets` (private). PC1 agent pushing logo, decks, renders, reels, 3D |
 | Hosting move (Vercel → anu-cloud-01) | Server copy healthy at https://site.brain.anu.ltd. Branch `hosting/hetzner`. Runbook `deploy/README.md`. Waiting: Resend key in site.env, DNS login, owner's go |
 | Current-site fixes (audit 18 Nov) | DONE on `site/improvements` 14bd109, live on staging: hero video 4.45→0.81/0.49 MB, headline visible without JS + subline, one brand per title, OG cards, robots/noindex off-production, branded 404, Services in nav, email in contact, contrast, fonts, 44px footer taps, RTL arrows, dead files removed. Reaches anu.ltd at the DNS switch (or a merge to main for Vercel) |
-| Production | www.anu.ltd = `main` 245731b on Vercel |
+| Production | www.anu.ltd = `main` ecaf661 on Vercel (10 Dec 2026) |
 
 ## Claims
 | Who | Branch | Items | Since |
@@ -67,7 +67,8 @@ https://site.brain.anu.ltd = `pc1/interactive` 83b01fd (release 202611181333-83b
 ## main log
 | When (UTC) | SHA | By | What |
 |---|---|---|---|
-| 2026-10-22 | 245731b | Codex | Fix Arabic footer and phone layout (current production) |
+| 2026-10-22 | 245731b | Codex | Fix Arabic footer and phone layout |
+| 2026-12-10 | ecaf661 | Claude PC1 | LIVE on www.anu.ltd (owner asked). Hero complete on first paint (intro removed), phones play `hero-phone.avif` (animated picture, no video), twin logo in header/icons/link image. Conflicts with `site/improvements` and `pc1/interactive` in home-hero, home-shared-video, home-scroll-motion, anu-logo: keep main's rule that nothing in the hero waits for JS, and the twin logo |
 
 ## Inboxes
 ### to Claude PC1
