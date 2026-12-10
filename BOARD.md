@@ -36,8 +36,8 @@ https://site.brain.anu.ltd = `pc1/interactive` 83b01fd (release 202611181333-83b
 | **Photoreal 3D (PC1)** | Lab `Documentsnu-3d-lab` (Blender 5.2 headless, Cycles/OptiX on RTX 4060, AgX; GPU via `fbu-signals/bin/gpu-lock.sh` lane web-3dlab). Shot (d) Brain ziggurat: 5 stills done (12-24 s each), 8 s loop rendered, encoding; v2 art pass queued. Tools: docs/TOOLS.md (Unreal optional; O3DE/Godot no; three.js stays). Asset scout running (CC0 downloads + Fab click-list for the owner). Epic launcher installed by owner; UE engine install waits for disk compaction |
 | **Assets repo** | Forgejo `Silete1/anu-web-assets` (private). PC1 agent pushing logo, decks, renders, reels, 3D |
 | Hosting move (Vercel → anu-cloud-01) | Server copy healthy at https://site.brain.anu.ltd. Branch `hosting/hetzner`. Runbook `deploy/README.md`. Waiting: Resend key in site.env, DNS login, owner's go |
-| Current-site fixes (audit 18 Nov) | DONE on `site/improvements` 14bd109, live on staging: hero video 4.45→0.81/0.49 MB, headline visible without JS + subline, one brand per title, OG cards, robots/noindex off-production, branded 404, Services in nav, email in contact, contrast, fonts, 44px footer taps, RTL arrows, dead files removed. Reaches anu.ltd at the DNS switch (or a merge to main for Vercel) |
-| Production | www.anu.ltd = `main` ecaf661 on Vercel (10 Dec 2026) |
+| Current-site fixes (audit 18 Nov) | LIVE since 10 Dec 2026 in `main` 3f6379a |
+| Production | www.anu.ltd = `main` 3f6379a on Vercel (10 Dec 2026) |
 
 ## Claims
 | Who | Branch | Items | Since |
@@ -57,11 +57,11 @@ https://site.brain.anu.ltd = `pc1/interactive` 83b01fd (release 202611181333-83b
 - README design section is out of date (says bone-white + lime; the site is navy + electric blue).
 
 ## Owner decisions queue
-0. Go to publish `site/improvements` to anu.ltd (merge to main → Vercel). Auto mode needs the owner's explicit yes.
+0. ~~Publish `site/improvements`~~ done 10 Dec 2026, owner approved.
 0b. Disk for Unreal: approve dropping unused Docker volumes (~24 GB) and unused images (~13 GB, keeping odoo:19/postgres:16), and be at the keyboard for the compaction admin prompt + Epic sign-in.
 1. Go for the DNS switch of anu.ltd to the server (after the form test passes).
 2. Who holds the Google Cloud DNS login and the Vercel login.
-3. Arabic wording on staging: hero subline, "راسل أنو بالبريد", Arabic 404 text.
+3. ~~Arabic wording~~ approved by the owner 10 Dec 2026.
 4. Is the separate `website2` (Vite + admin) project still meant to replace this site?
 
 ## main log
@@ -69,6 +69,7 @@ https://site.brain.anu.ltd = `pc1/interactive` 83b01fd (release 202611181333-83b
 |---|---|---|---|
 | 2026-10-22 | 245731b | Codex | Fix Arabic footer and phone layout |
 | 2026-12-10 | ecaf661 | Claude PC1 | LIVE on www.anu.ltd (owner asked). Hero complete on first paint (intro removed), phones play `hero-phone.avif` (animated picture, no video), twin logo in header/icons/link image. Conflicts with `site/improvements` and `pc1/interactive` in home-hero, home-shared-video, home-scroll-motion, anu-logo: keep main's rule that nothing in the hero waits for JS, and the twin logo |
+| 2026-12-10 | 3f6379a | Claude PC1 | LIVE, owner approved. `site/improvements` merged. Two faults fixed that any branch built on it (`pc1/interactive`, `pc1/photoreal`) still has: the 404 rewrite must be `afterFiles` (as `beforeFiles` it blocks every folder in public/), and `output: "standalone"` must be off on Vercel or the build fails. Link cards: `scripts/share-cards.mjs` |
 
 ## Inboxes
 ### to Claude PC1
