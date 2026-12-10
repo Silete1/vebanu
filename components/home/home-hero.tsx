@@ -27,11 +27,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
         data-lab-visual
       >
         <div className="home-hero-content relative z-10 flex h-full w-full flex-col px-6 pt-32 pb-6 sm:px-12 sm:pt-40 sm:pb-8">
-          <h1
-            className="home-hero-title"
-            style={{ opacity: 0, visibility: "hidden" }}
-            data-intro-title
-          >
+          <h1 className="home-hero-title">
             <span className="home-hero-title-line home-hero-title-line-primary">
               {copy.titlePrimary}
             </span>
@@ -39,11 +35,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
           </h1>
 
           <div className="home-hero-bottom mt-auto flex justify-end">
-            <div
-              className="home-hero-actions flex flex-wrap items-center gap-2"
-              style={{ opacity: 0, visibility: "hidden" }}
-              data-intro-actions
-            >
+            <div className="home-hero-actions flex flex-wrap items-center gap-2">
               <Link
                 href={localizedPath(locale, "/#assessment")}
                 className={buttonVariants({ variant: "secondary", size: "lg" })}

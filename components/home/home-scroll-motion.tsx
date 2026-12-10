@@ -19,65 +19,8 @@ export function HomeScrollMotion() {
         },
         (context) => {
           const { reduceMotion, desktop } = context.conditions ?? {}
-          const introHeader = document.querySelector<HTMLElement>(
-            "[data-intro-header]"
-          )
-          const introVisual = document.querySelector<HTMLElement>(
-            "[data-intro-visual]"
-          )
-          const introTitle =
-            document.querySelector<HTMLElement>("[data-intro-title]")
-          const introCopy =
-            document.querySelector<HTMLElement>("[data-intro-copy]")
-          const introActions = document.querySelector<HTMLElement>(
-            "[data-intro-actions]"
-          )
-          const introItems = [
-            introHeader,
-            introVisual,
-            introTitle,
-            introCopy,
-            introActions,
-          ].filter(Boolean)
-
-          const finalInset = desktop ? 12 : 8
-
-          // Failsafe: reveal the completed hero if the intro timeline is interrupted.
-          const safetyTimer = setTimeout(() => {
-            if (introVisual) {
-              introVisual.style.top = `${finalInset}px`
-              introVisual.style.left = `${finalInset}px`
-              introVisual.style.width = `calc(100% - ${finalInset * 2}px)`
-              introVisual.style.height = `calc(100lvh - ${finalInset * 2}px)`
-              introVisual.style.borderRadius = "20px"
-              introVisual.style.opacity = "1"
-              introVisual.style.visibility = "visible"
-              introVisual.style.transform = "none"
-              introVisual.style.setProperty("--intro-clip-y", "0%")
-              introVisual.style.setProperty("--intro-clip-x", "0%")
-              introVisual.style.setProperty("--intro-clip-radius", "20px")
-            }
-          }, 2400)
 
           if (reduceMotion) {
-            clearTimeout(safetyTimer)
-            gsap.set(introVisual, {
-              autoAlpha: 1,
-              top: finalInset,
-              left: finalInset,
-              width: `calc(100% - ${finalInset * 2}px)`,
-              height: `calc(100lvh - ${finalInset * 2}px)`,
-              borderRadius: 20,
-              "--intro-clip-y": "0%",
-              "--intro-clip-x": "0%",
-              "--intro-clip-radius": "20px",
-            })
-            gsap.set(introItems, {
-              autoAlpha: 1,
-              y: 0,
-              scale: 1,
-              clearProps: "transform,visibility",
-            })
             gsap.set(".story-track, .story-counter-track", {
               clearProps: "all",
               y: 0,
@@ -85,90 +28,9 @@ export function HomeScrollMotion() {
             gsap.set(".story-counter", { clearProps: "all" })
             gsap.set(".story-progress-fill", { scaleX: 1 })
             gsap.set("[data-story-letter]", { clearProps: "color" })
-            return () => clearTimeout(safetyTimer)
+            return
           }
 
-          if (introVisual) {
-            gsap.set(introHeader, { autoAlpha: 0, y: -16 })
-            gsap.set(introVisual, {
-              autoAlpha: 1,
-              top: finalInset,
-              left: finalInset,
-              width: `calc(100% - ${finalInset * 2}px)`,
-              height: `calc(100lvh - ${finalInset * 2}px)`,
-              borderRadius: 20,
-              "--intro-clip-y": "50%",
-              "--intro-clip-x": "50%",
-              "--intro-clip-radius": "999px",
-            })
-            gsap.set([introTitle, introCopy, introActions].filter(Boolean), {
-              autoAlpha: 0,
-              y: desktop ? 72 : 34,
-              clipPath: "inset(0% 0% 100% 0%)",
-            })
-
-            const introTl = gsap.timeline({
-              defaults: { ease: "power4.out" },
-              onComplete: () => {
-                clearTimeout(safetyTimer)
-                ScrollTrigger.refresh()
-              },
-            })
-
-            introTl
-              .addLabel("open", 0)
-              .to(
-                introVisual,
-                {
-                  "--intro-clip-y": "0%",
-                  "--intro-clip-x": "0%",
-                  "--intro-clip-radius": "20px",
-                  duration: 1.4,
-                  ease: "power2.inOut",
-                },
-                "open"
-              )
-              .addLabel("reveal", "open+=1.02")
-              .to(
-                introHeader,
-                { autoAlpha: 1, y: 0, duration: 0.7 },
-                "reveal"
-              )
-              .to(
-                introTitle,
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  duration: 0.86,
-                },
-                "reveal+=0.08"
-              )
-
-            if (introCopy) {
-              introTl.to(
-                introCopy,
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  duration: 0.66,
-                },
-                "reveal+=0.2"
-              )
-            }
-
-            introTl.to(
-              introActions,
-              {
-                autoAlpha: 1,
-                y: 0,
-                clipPath: "inset(0% 0% 0% 0%)",
-                duration: 0.66,
-              },
-              "reveal+=0.28"
-            )
-          }
           // Collapse the initial white frame as the hero gives way to the
           // shared video story section.
           const sharedVideoVisual =
@@ -183,7 +45,6 @@ export function HomeScrollMotion() {
               width: "100%",
               height: "100lvh",
               borderRadius: 0,
-              "--intro-clip-radius": "0px",
               ease: "none",
               overwrite: "auto",
               scrollTrigger: {

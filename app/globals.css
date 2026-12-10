@@ -259,16 +259,22 @@
     background: var(--color-bioluminescent-lime);
   }
 
+  /* The hero is complete in the server's HTML: nothing here may wait for
+     JavaScript or for the video to become visible. */
   .hero-lab-visual {
+    --hero-inset: 8px;
+    top: var(--hero-inset);
+    left: var(--hero-inset);
+    width: calc(100% - var(--hero-inset) * 2);
+    height: calc(100lvh - var(--hero-inset) * 2);
+    border-radius: 20px;
     background: var(--color-abyssal-ink);
   }
 
-  body:has([data-intro-visual]) [data-intro-header],
-  body:has([data-intro-visual]) [data-intro-title],
-  body:has([data-intro-visual]) [data-intro-copy],
-  body:has([data-intro-visual]) [data-intro-actions] {
-    visibility: hidden;
-    opacity: 0;
+  @media (min-width: 768px) {
+    .hero-lab-visual {
+      --hero-inset: 12px;
+    }
   }
 
   .hero-bg-motion {
@@ -279,68 +285,12 @@
     transform-origin: center center;
   }
 
-  .hero-bg-motion::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(
-        ellipse 68% 36% at 88% 18%,
-        rgba(37, 99, 235, 0.38),
-        rgba(9, 11, 17, 0) 55%
-      ),
-      radial-gradient(
-        ellipse 58% 34% at 75% 78%,
-        rgba(99, 102, 241, 0.34),
-        rgba(9, 11, 17, 0) 48%
-      ),
-      radial-gradient(
-        ellipse 46% 62% at 17% 42%,
-        rgba(124, 58, 237, 0.24),
-        rgba(9, 11, 17, 0) 58%
-      ),
-      linear-gradient(
-        126deg,
-        rgba(9, 11, 17, 0.98),
-        rgba(15, 23, 42, 0.94) 45%,
-        rgba(9, 11, 17, 1)
-      );
-    filter: saturate(0.95);
-  }
-
-  .hero-bg-motion::after {
-    content: "";
-    position: absolute;
-    inset: -6% -8%;
-    background:
-      linear-gradient(
-        167deg,
-        transparent 0 22%,
-        rgba(37, 99, 235, 0.24) 23%,
-        rgba(99, 102, 241, 0.16) 24%,
-        transparent 27% 100%
-      ),
-      linear-gradient(
-        153deg,
-        transparent 0 58%,
-        rgba(255, 255, 255, 0.12) 59%,
-        rgba(15, 23, 42, 0.54) 60%,
-        transparent 63% 100%
-      ),
-      repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.035) 0 1px,
-        transparent 1px 160px
-      );
-    opacity: 0.72;
-  }
-
   .hero-lab-visual > * {
     text-shadow: 0 0 1px rgba(34, 47, 48, 0.2);
   }
 
   [data-lab-visual],
-  [data-intro-visual],
+  [data-shared-video-visual],
   .hero-bg-motion,
   .method-route-pulse,
   [data-method-route-halo],
