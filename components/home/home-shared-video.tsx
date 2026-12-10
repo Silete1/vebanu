@@ -16,8 +16,8 @@ export function HomeSharedVideo({ children }: HomeSharedVideoProps) {
           data-shared-video-visual
         >
           <div className="hero-bg-motion" data-shared-video-media>
-            {/* The still (34 KB) is the first paint everywhere and all that
-                phones get. */}
+            {/* The still (34 KB) is the first paint everywhere; motion loads
+                on top of it and the page never waits for it. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero-poster.webp"
@@ -25,9 +25,25 @@ export function HomeSharedVideo({ children }: HomeSharedVideoProps) {
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            {/* Phones never download or show the video: no source matches and
-                the element is not rendered, so no browser can put a play
-                button or player over the hero. */}
+            {/* Phones: the same loop as an animated picture, cut to the phone's
+                shape. Browsers do not treat a picture as a video, so autoplay
+                rules and play buttons never apply. Other screens, and reduced
+                motion, get an empty pixel. */}
+            <picture>
+              <source
+                srcSet="/hero-phone.avif"
+                type="image/avif"
+                media="(max-width: 767px) and (prefers-reduced-motion: no-preference)"
+              />
+              <img
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                alt=""
+                fetchPriority="low"
+                className="absolute inset-0 h-full w-full object-cover md:hidden"
+              />
+            </picture>
+            {/* Larger screens: the video. On phones no source matches, so it
+                is neither downloaded nor rendered. */}
             <video
               className="absolute inset-0 hidden h-full w-full object-cover md:block"
               autoPlay

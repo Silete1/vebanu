@@ -56,15 +56,6 @@ export async function generateMetadata({
           : "%s | ANU Software Solutions",
     },
     description: site.description,
-    icons: {
-      icon: [
-        { url: "/anulogopng-.png", type: "image/png" },
-        { url: "/icon.png", type: "image/png" },
-        { url: "/favicon.ico", type: "image/x-icon" },
-      ],
-      shortcut: ["/anulogopng-.png"],
-      apple: [{ url: "/anulogopng-.png", type: "image/png" }],
-    },
     openGraph: {
       type: "website",
       locale: localeMeta[locale].ogLocale,
@@ -73,13 +64,13 @@ export async function generateMetadata({
         locale === "ar" ? "أنو للحلول البرمجية" : "ANU Software Solutions",
       title: defaultTitle,
       description: site.description,
-      images: [{ url: "/anulogopng-.png", alt: defaultTitle }],
+      images: [{ url: "/anu-social.png", alt: defaultTitle }],
     },
     twitter: {
       card: "summary",
       title: defaultTitle,
       description: site.description,
-      images: ["/anulogopng-.png"],
+      images: ["/anu-social.png"],
     },
   }
 }
@@ -101,7 +92,7 @@ export default async function LocaleLayout({
       name: locale === "ar" ? "أنو للحلول البرمجية" : "ANU Software Solutions",
       alternateName: locale === "ar" ? "أنو" : "ANU",
       url: siteUrl,
-      logo: `${siteUrl}/anulogopng-.png`,
+      logo: `${siteUrl}/icon.png`,
       description: site.description,
       email: anuContact.email,
       telephone: anuContact.phoneInternational,
@@ -156,10 +147,6 @@ export default async function LocaleLayout({
         fontArabic.variable
       )}
     >
-      <head>
-        <link rel="icon" type="image/png" href="/anulogopng-.png" />
-        <link rel="apple-touch-icon" href="/anulogopng-.png" />
-      </head>
       <body>
         <JsonLd data={siteSchemas} />
         {children}
