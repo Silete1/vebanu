@@ -28,8 +28,9 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
-  // Self-contained server bundle for the Docker image (deploy/Dockerfile); Vercel ignores it.
-  output: "standalone",
+  // Self-contained server bundle for the Docker image (deploy/Dockerfile).
+  // Vercel has its own output and its builds fail with this one.
+  output: process.env.VERCEL ? undefined : "standalone",
   poweredByHeader: false,
   async headers() {
     return [
@@ -48,8 +49,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // Paths outside /en and /ar (and not files or framework assets) go to
-      // the English catch-all, so they get the branded 404 page.
-      beforeFiles: [
+      // the English catch-all, so they get the branded 404 page. After files:
+      // anything in public/ must be served first.
+      afterFiles: [
         {
           source: "/:segment((?!(?:en|ar|_next)(?:/|$))[^/.]+)/:path*",
           destination: "/en/:segment/:path*",
