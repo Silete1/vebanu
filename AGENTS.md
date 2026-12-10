@@ -23,6 +23,7 @@ Read this file first. Do not begin each task with a full repository scan. Use th
 - Production start: `npm run start`
 - Lint: `npm run lint`
 - Type-check: `npm run typecheck`
+- Link-preview cards (after changing the hero copy): `node scripts/share-cards.mjs http://localhost:3000` against a running build
 - Format TS/TSX: `npm run format`
 
 ## Repository Map
@@ -66,8 +67,7 @@ Read this file first. Do not begin each task with a full repository scan. Use th
 - `components/brand`: ANU logo component and embedded logo image.
 - `components/home`: current homepage-specific implementation.
 - `components/platform`, `components/industries`, `components/method`: interactive feature components used by the current homepage.
-- `components/sections`, `components/services`: content-driven section system backed by [`lib/content/home.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/content/home.ts). These components exist in the repo, but the current `/` route is composed primarily from `components/home/*` plus selected feature components.
-- `components/navigation`: alternate navigation components present in the repo; the active page shell uses [`components/layout/site-header.tsx`](/C:/Users/Lenovo/Documents/vebanu/components/layout/site-header.tsx).
+- `components/navigation`: the mobile navigation sheet used by [`components/layout/site-header.tsx`](/C:/Users/Lenovo/Documents/vebanu/components/layout/site-header.tsx).
 
 ## Styling and Tokens
 
@@ -103,7 +103,7 @@ Read this file first. Do not begin each task with a full repository scan. Use th
 - Locale helpers: [`lib/i18n.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/i18n.ts)
 - Site-level localized strings: [`lib/site.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/site.ts)
 - Shared active-interface copy: [`lib/content/site-copy.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/content/site-copy.ts)
-- Structured bilingual home content: [`lib/content/home.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/content/home.ts)
+- Bilingual home copy: `homePageCopy` in [`lib/content/site-copy.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/content/site-copy.ts)
 - Supported locales in code: `en`, `ar`.
 - Default locale: `en`.
 - `app/[locale]/layout.tsx` validates the locale and applies language-specific `lang`, `dir`, metadata, canonicals, and alternates.
@@ -121,6 +121,15 @@ Read this file first. Do not begin each task with a full repository scan. Use th
 - Public ANU phone, WhatsApp, and email links are centralized in [`lib/contact.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/contact.ts).
 - Assessment email delivery reads `RESEND_API_KEY`, `ASSESSMENT_FROM_EMAIL`, and optional `ASSESSMENT_TO_EMAIL`; see [`.env.example`](/C:/Users/Lenovo/Documents/vebanu/.env.example).
 - No CMS write clients or database clients were verified in application source.
+
+## Hosting and Deploy
+
+- Production today: Vercel (anu.ltd → www.anu.ltd). Moving to ANU's Hetzner server `anu-cloud-01` (65.21.246.142), owner request 18 Nov 2026.
+- Self-hosting lives in [`deploy/`](/C:/Users/Lenovo/Documents/vebanu/deploy): Docker image (Next.js `output: "standalone"`), compose project `anu-website` behind Coolify's Traefik, host rule in `deploy/hosts`. Runbook, secrets and the DNS switch: [`deploy/README.md`](/C:/Users/Lenovo/Documents/vebanu/deploy/README.md).
+- Deploy: `bash deploy/deploy.sh` from Git Bash (committed HEAD only, one SSH connection). Staging: https://site.brain.anu.ltd/en.
+- Secrets are only on the server in `~/anu-website/site.env`, never in git.
+- Remotes: `origin` = Forgejo `git.brain.anu.ltd` (VPN-only web UI), `github` = GitHub `Silete1/vebanu` (Vercel builds from it).
+- Coordination: every website agent (Claude PC1, Codex PC1, PC2) uses the board on branch `coord/board` (`BOARD.md`; PC1 worktree `C:/Users/Lenovo/Documents/vebanu-board`) and the tag mailbox `site-mail/to-pc1|to-pc2/NNN`. Read the board before any task; claim before starting; own branches only.
 
 ## Environment and Config Files
 
@@ -141,9 +150,7 @@ Read this file first. Do not begin each task with a full repository scan. Use th
 - Use `cn()` from [`lib/utils.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/utils.ts) for class merging.
 - Use `cva()` for component variants where already established (`button`, `tabs`).
 - Prefer server components by default; mark components with `"use client"` only when hooks, browser APIs, GSAP, or client-side interactivity are required.
-- Current implementation uses a mix of:
-  - route-specific section composition in `components/home/*`
-  - reusable content-driven sections in `components/sections/*`
+- Pages compose route-specific sections (`components/home/*`, `components/industries/*`, `components/insights/*`) inside `PageShell`.
 - Reuse the existing shell (`PageShell`, `SiteHeader`, `SiteFooter`, `Container`) before introducing new page framing.
 
 ## Naming and Imports

@@ -28,13 +28,34 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image (deploy/Dockerfile); Vercel ignores it.
+  output: "standalone",
+  poweredByHeader: false,
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        // staging (site.brain.anu.ltd) and preview hosts stay out of search; only anu.ltd is indexed
+        source: "/:path*",
+        missing: [{ type: "host", value: "(www\\.)?anu\\.ltd" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ]
+  },
+  async rewrites() {
+    return {
+      // Paths outside /en and /ar (and not files or framework assets) go to
+      // the English catch-all, so they get the branded 404 page.
+      beforeFiles: [
+        {
+          source: "/:segment((?!(?:en|ar|_next)(?:/|$))[^/.]+)/:path*",
+          destination: "/en/:segment/:path*",
+        },
+      ],
+    }
   },
   async redirects() {
     return [

@@ -1,31 +1,14 @@
 import type { Metadata } from "next"
-import { Inter_Tight, Roboto_Mono, Tajawal } from "next/font/google"
 import { notFound } from "next/navigation"
 
 import "../globals.css"
 import { JsonLd } from "@/components/seo/json-ld"
 import { anuContact } from "@/lib/contact"
+import { fontVariables } from "@/lib/fonts"
 import { getLocaleAttributes, isLocale, localeMeta, locales } from "@/lib/i18n"
+import { pageMetadata } from "@/lib/seo/metadata"
 import { getSiteContent, siteUrl } from "@/lib/site"
 import { cn } from "@/lib/utils"
-
-const fontDisplay = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400"],
-})
-
-const fontMono = Roboto_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400"],
-})
-
-const fontArabic = Tajawal({
-  subsets: ["arabic"],
-  variable: "--font-arabic",
-  weight: ["300", "400", "500", "700", "800"],
-})
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -42,37 +25,7 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
 
-  const site = getSiteContent(locale)
-  const defaultTitle =
-    locale === "ar" ? "أنو للحلول البرمجية" : "ANU Software Solutions"
-
-  return {
-    metadataBase: new URL(siteUrl),
-    title: {
-      default: defaultTitle,
-      template:
-        locale === "ar"
-          ? "%s | أنو للحلول البرمجية"
-          : "%s | ANU Software Solutions",
-    },
-    description: site.description,
-    openGraph: {
-      type: "website",
-      locale: localeMeta[locale].ogLocale,
-      alternateLocale: localeMeta[locale === "ar" ? "en" : "ar"].ogLocale,
-      siteName:
-        locale === "ar" ? "أنو للحلول البرمجية" : "ANU Software Solutions",
-      title: defaultTitle,
-      description: site.description,
-      images: [{ url: "/anu-social.png", alt: defaultTitle }],
-    },
-    twitter: {
-      card: "summary",
-      title: defaultTitle,
-      description: site.description,
-      images: ["/anu-social.png"],
-    },
-  }
+  return { metadataBase: new URL(siteUrl), ...pageMetadata({ locale }) }
 }
 
 export default async function LocaleLayout({
@@ -89,8 +42,8 @@ export default async function LocaleLayout({
       "@context": "https://schema.org",
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: locale === "ar" ? "أنو للحلول البرمجية" : "ANU Software Solutions",
-      alternateName: locale === "ar" ? "أنو" : "ANU",
+      name: site.name,
+      alternateName: site.shortName,
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
       description: site.description,
@@ -127,7 +80,7 @@ export default async function LocaleLayout({
       "@type": "WebSite",
       "@id": `${siteUrl}/#website-${locale}`,
       url: `${siteUrl}/${locale}`,
-      name: locale === "ar" ? "أنو للحلول البرمجية" : "ANU Software Solutions",
+      name: site.name,
       description: site.description,
       publisher: { "@id": `${siteUrl}/#organization` },
       inLanguage: localeMeta[locale].htmlLang,
@@ -140,12 +93,7 @@ export default async function LocaleLayout({
       data-locale={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn(
-        "scroll-smooth antialiased",
-        fontDisplay.variable,
-        fontMono.variable,
-        fontArabic.variable
-      )}
+      className={cn("scroll-smooth antialiased", fontVariables)}
     >
       <body>
         <JsonLd data={siteSchemas} />

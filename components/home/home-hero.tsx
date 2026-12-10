@@ -33,6 +33,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
             </span>
             <span className="home-hero-title-line">{copy.titleSecondary}</span>
           </h1>
+          <p className="home-hero-copy mt-6 text-white/80">{copy.subline}</p>
 
           <div className="home-hero-bottom mt-auto flex justify-end">
             <div className="home-hero-actions flex flex-wrap items-center gap-2">
@@ -52,7 +53,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
                 {copy.secondaryCta}
               </Link>
               <span className="arrow-cta" aria-hidden="true">
-                <ArrowUpRightIcon className="size-4" />
+                <ArrowUpRightIcon className="size-4 rtl:-scale-x-100" />
               </span>
             </div>
           </div>

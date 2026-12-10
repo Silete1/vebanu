@@ -33,8 +33,9 @@ export function HomeScrollMotion() {
 
           // Collapse the initial white frame as the hero gives way to the
           // shared video story section.
-          const sharedVideoVisual =
-            document.querySelector<HTMLElement>("[data-shared-video-visual]")
+          const sharedVideoVisual = document.querySelector<HTMLElement>(
+            "[data-shared-video-visual]"
+          )
           const framedVisuals = [sharedVideoVisual].filter(
             (visual): visual is HTMLElement => Boolean(visual)
           )

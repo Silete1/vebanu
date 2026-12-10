@@ -55,7 +55,7 @@ export function HomeSharedVideo({ children }: HomeSharedVideoProps) {
               <source
                 src="/hero-1280.mp4"
                 type="video/mp4"
-                media="(min-width: 768px)"
+                media="(min-width: 768px) and (prefers-reduced-motion: no-preference)"
               />
             </video>
           </div>
