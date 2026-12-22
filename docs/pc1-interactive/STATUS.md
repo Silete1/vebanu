@@ -82,3 +82,28 @@ only with that flag. Screenshots: anu_nav/data/work/playwright-mcp/interactive/.
   handle profile (bar on stand-offs).
 - Scroll: desktop tier 2 pins the picture (.anu-hero--stage, 240svh) so the story plays over ~1.6 viewports.
 - Histograms: no frame clips (>= 250 on <= 0.01 % of pixels; 0.55 % mid-story = the intended blue edge glow).
+
+## Round 6 (coordinator, 18 Nov): office + construction stages
+- Shared code first: `components/scene3d/stages/kit.ts` (baked set load/placement by glTF material name, reflection
+  probe, scroll camera, `stageExposure(ev)` = one calibration of poster EV -> live, +0.4 EV film offset) and lab
+  `web/stagekit.py` (materials, parts, unwrap, COMBINED bake with glossy seen from the hero camera, GLB export, camera).
+  Workshops moved onto both (no visual change intended: its exposure 0.42 = stageExposure(0)).
+- Office (`stages/office.ts`; lab `web/office.py` numbers, `web/build_office.py`, `web/encode_stages.py office`):
+  night office 16 floors over a procedural Baghdad (blocks, sodium grid, Tigris corniche + bridges, Baghdad Tower),
+  lens-blurred city plate on a far plane; walnut desk, 27" monitor, laptop, phone on a stand, task chair, snake plant,
+  arm lamp, Signal-blue LED line along the foot of the glass. Room bake shared; desk bake per system (props cast their
+  shadows): legal = case files + calendar (26th ringed red), support = sticky note with a hand-drawn arrow,
+  walkthroughs = headphones, control-layer = printed report + blue highlighter. Monitor plays the real recording
+  (EN, 720p H.264, lazy: fetched only when the stage is built) or cross-fades the Arabic stills (/ar); laptop + phone
+  show stills; hover monitor = the step on screen; click = #from-the-real-system (id now on the real gallery, else
+  on the live-screen section). Glass = additive probe reflection. RTL = the whole room mirrored, screens unflipped.
+- Construction (`stages/construction.ts`; lab `web/construction.py`, `web/build_construction.py`): 8-storey frame
+  at blue hour (Blender sky, sun -4 deg), floors 1-5 plastered with 4 flats each, 6 block infill, 7 bare, deck in
+  formwork + rebar mats + starter bars; wet asphalt with puddles (glossy bake from the camera), hoarding with a
+  Signal band, cabin, rebar/block/plywood stacks, jersey barriers, floodlight masts, street lamps, work lights;
+  tower crane baked (mast + top split by vertex group), slews slowly live, aviation lights blink. Scroll: 20 flats
+  sell floor by floor (warm room shader + Signal outline), cash curve (Catmull-Rom ribbon, made-up IQD) draws across
+  the sky with a dot per sale. Hover = "Unit 4B · 118 m² · sold/available" (EN/AR).
+- Assets: no network to Poly Haven from this PC today (timeouts), so both scenes use the cached CC0 maps
+  (Asphalt025C, Concrete034, clay_plaster, clay_block_wall, container_side, plywood, smooth_concrete_floor) and
+  procedural models; the city plate is procedural (not an HDRI).
