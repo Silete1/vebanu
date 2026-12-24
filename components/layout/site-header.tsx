@@ -6,14 +6,15 @@ import { usePathname } from "next/navigation"
 import { useGSAP } from "@gsap/react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { ArrowUpRightIcon, LanguagesIcon } from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import { AnuLogo } from "@/components/brand/anu-logo"
+import { LanguageMenu } from "@/components/navigation/language-menu"
 import { MobileNavSheet } from "@/components/navigation/mobile-nav-sheet"
 import { NavigationLink } from "@/components/navigation/navigation-link"
 import { getNavigationItems } from "@/lib/navigation"
 import { siteCopy } from "@/lib/content/site-copy"
-import { type Locale, localizedPath, switchLocalePath } from "@/lib/i18n"
+import { type Locale, localizedPath } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -46,7 +47,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const availableItems = getNavigationItems(locale).filter(
     (item) => item.available
   )
-  const targetLocale: Locale = locale === "ar" ? "en" : "ar"
   const [activeHash, setActiveHash] = useState("")
   const [scrollActiveId, setScrollActiveId] = useState("")
   const [previewId, setPreviewId] = useState("")
@@ -383,17 +383,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               />
             </div>
           </nav>
-          <Link
-            href={`${switchLocalePath(pathname, targetLocale)}${activeHash}`}
-            hrefLang={targetLocale}
-            lang={targetLocale === "ar" ? "ar-IQ" : "en-IQ"}
-            dir={targetLocale === "ar" ? "rtl" : "ltr"}
-            className="header-language-switch mono-label shrink-0 border-s border-[var(--header-segment-border)] px-5 py-3 text-[var(--header-link)] transition-colors outline-none hover:text-[var(--header-link-active)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            aria-label={copy.languageLabel}
-          >
-            <LanguagesIcon className="size-3.5" aria-hidden="true" />
-            {copy.languageName}
-          </Link>
+          <LanguageMenu
+            locale={locale}
+            hash={activeHash}
+            className="header-language-switch shrink-0 border-s border-[var(--header-segment-border)] text-[var(--header-link)] transition-colors outline-none hover:text-[var(--header-link-active)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          />
           <Link
             href={localizedPath(locale, "/#assessment")}
             className="header-segmented-cta mono-label relative shrink-0 border-s border-[var(--header-segment-border)] py-3 transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -402,7 +396,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <ArrowUpRightIcon className="size-3.5 rtl:-scale-x-100" />
           </Link>
         </div>
-        <div className="pointer-events-auto xl:hidden">
+        <div className="pointer-events-auto flex gap-2 xl:hidden">
+          <LanguageMenu
+            locale={locale}
+            hash={activeHash}
+            className="inline-flex size-12 items-center justify-center rounded-[14px] border border-black/8 bg-white/94 text-slate-900 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.6)] backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          />
           <MobileNavSheet items={availableItems} locale={locale} />
         </div>
       </div>

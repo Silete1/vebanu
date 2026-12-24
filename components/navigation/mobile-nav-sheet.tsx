@@ -9,7 +9,7 @@ import { NavigationLink } from "@/components/navigation/navigation-link"
 import type { NavigationItem } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import { siteCopy } from "@/lib/content/site-copy"
-import { type Locale, localizedPath, switchLocalePath } from "@/lib/i18n"
+import { type Locale, localizedPath } from "@/lib/i18n"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Sheet,
@@ -29,7 +29,6 @@ export function MobileNavSheet({ items, locale }: MobileNavSheetProps) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const copy = siteCopy[locale]
-  const targetLocale: Locale = locale === "ar" ? "en" : "ar"
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -100,20 +99,6 @@ export function MobileNavSheet({ items, locale }: MobileNavSheetProps) {
             })}
           </div>
           <div className="mt-auto pt-8">
-            <Link
-              href={switchLocalePath(pathname, targetLocale)}
-              hrefLang={targetLocale}
-              lang={targetLocale === "ar" ? "ar-IQ" : "en-IQ"}
-              onClick={() => setOpen(false)}
-              className="mono-label mb-3 flex min-h-12 w-full items-center justify-between rounded-[14px] border border-white/18 px-5 text-white/80 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500"
-              aria-label={copy.languageLabel}
-            >
-              {copy.languageName}
-              <ArrowUpRightIcon
-                className="size-4 rtl:-scale-x-100"
-                aria-hidden="true"
-              />
-            </Link>
             <Link
               href={localizedPath(locale, "/#assessment")}
               onClick={() => setOpen(false)}

@@ -16,8 +16,7 @@ export const siteCopy = {
     footerDescription:
       "ANU works with Iraqi businesses that need clearer approvals, cleaner data, stronger reporting, and more control over daily execution.",
     footerNote: "© 2026 ANU Software Solutions. All rights reserved.",
-    languageName: "العربية",
-    languageLabel: "عرض الموقع بالعربية",
+    languageLabel: "Language",
     links: {
       work: "Work",
       method: "Method",
@@ -49,8 +48,7 @@ export const siteCopy = {
     footerDescription:
       "تعمل أنو مع الشركات العراقية التي تحتاج إلى موافقات أوضح وبيانات أدق وتقارير أقوى ورقابة أفضل على التنفيذ اليومي.",
     footerNote: "© 2026 أنو للحلول البرمجية. جميع الحقوق محفوظة.",
-    languageName: "English",
-    languageLabel: "View the website in English",
+    languageLabel: "اللغة",
     links: {
       work: "عملنا",
       method: "المنهج",

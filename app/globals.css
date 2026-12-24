@@ -651,25 +651,12 @@ html[data-logo-theme="dark"] .anu-logo .anu-logo-on-dark {
 .header-language-switch {
   position: relative;
   z-index: 2;
-  gap: 8px;
-  min-width: 108px;
+  min-width: 56px;
   background: rgba(226, 232, 240, 0.46);
 }
 
 .header-language-switch:hover {
   background: rgba(219, 234, 254, 0.72);
-}
-
-.header-language-switch[lang^="en"] {
-  font-family: var(--font-utility);
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.header-language-switch[lang^="ar"] {
-  font-family: var(--font-arabic), var(--font-aspekta), sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .header-segmented-cta {
