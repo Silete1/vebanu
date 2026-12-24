@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowUpRightIcon, MenuIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
 
+import { NavigationLink } from "@/components/navigation/navigation-link"
 import type { NavigationItem } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import { siteCopy } from "@/lib/content/site-copy"
@@ -80,9 +81,9 @@ export function MobileNavSheet({ items, locale }: MobileNavSheetProps) {
               }
 
               return (
-                <Link
+                <NavigationLink
                   key={item.title}
-                  href={item.href}
+                  item={item}
                   onClick={() => setOpen(false)}
                   className={cn(
                     "group flex min-h-14 items-center justify-between border-b border-white/12 px-2 text-[clamp(1.45rem,5vw,1.8rem)] leading-none tracking-[-0.025em] text-white transition-colors outline-none hover:text-blue-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset",
@@ -94,7 +95,7 @@ export function MobileNavSheet({ items, locale }: MobileNavSheetProps) {
                     className="size-4 text-white/46 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                     aria-hidden="true"
                   />
-                </Link>
+                </NavigationLink>
               )
             })}
           </div>
@@ -122,7 +123,10 @@ export function MobileNavSheet({ items, locale }: MobileNavSheetProps) {
               )}
             >
               {copy.startAssessment}
-              <ArrowUpRightIcon className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+              <ArrowUpRightIcon
+                className="size-4 rtl:-scale-x-100"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </nav>

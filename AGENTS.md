@@ -118,6 +118,7 @@ Read this file first. Do not begin each task with a full repository scan. Use th
   - Lucide for icons
 - No API route handlers were verified under `app/api`.
 - Assessment lead delivery uses a Next.js Server Action in [`app/actions/submit-assessment.ts`](/C:/Users/Lenovo/Documents/vebanu/app/actions/submit-assessment.ts) and calls the Resend HTTP API when configured.
+- The clients' site (projects, sign-in) is reached through the website's own `/my`, which redirects to `CLIENTS_URL` with language, page and query kept ([`lib/clients.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/clients.ts)). Never write its address anywhere else.
 - Public ANU phone, WhatsApp, and email links are centralized in [`lib/contact.ts`](/C:/Users/Lenovo/Documents/vebanu/lib/contact.ts).
 - Assessment email delivery reads `RESEND_API_KEY`, `ASSESSMENT_FROM_EMAIL`, and optional `ASSESSMENT_TO_EMAIL`; see [`.env.example`](/C:/Users/Lenovo/Documents/vebanu/.env.example).
 - No CMS write clients or database clients were verified in application source.

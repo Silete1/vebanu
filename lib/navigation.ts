@@ -1,4 +1,4 @@
-import { anuContact } from "@/lib/contact"
+import { clientsDoorway } from "@/lib/clients"
 import type { Locale } from "@/lib/i18n"
 import { localizedPath } from "@/lib/i18n"
 import { siteCopy } from "@/lib/content/site-copy"
@@ -7,6 +7,8 @@ export type NavigationItem = {
   title: string
   href: string
   available: boolean
+  /** Leads out of this website: a full page load, nothing fetched ahead. */
+  leaves?: boolean
 }
 
 export function getNavigationItems(locale: Locale): NavigationItem[] {
@@ -50,8 +52,9 @@ export function getNavigationItems(locale: Locale): NavigationItem[] {
     },
     {
       title: copy.clients,
-      href: anuContact.clientsHref,
+      href: localizedPath(locale, clientsDoorway),
       available: true,
+      leaves: true,
     },
   ]
 }

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Container } from "@/components/layout/container"
 import { anuContact, getWhatsappHref } from "@/lib/contact"
 import { siteCopy } from "@/lib/content/site-copy"
+import { NavigationLink } from "@/components/navigation/navigation-link"
 import { getNavigationItems } from "@/lib/navigation"
 import { type Locale, localizedPath } from "@/lib/i18n"
 
@@ -71,13 +72,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 aria-label={copy.footerNavigation}
               >
                 {footerLinks.map((link) => (
-                  <Link
+                  <NavigationLink
                     key={link.href}
-                    href={link.href}
+                    item={link}
                     className={footerLinkClass}
                   >
                     {link.title}
-                  </Link>
+                  </NavigationLink>
                 ))}
               </nav>
             </div>

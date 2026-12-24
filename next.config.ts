@@ -1,5 +1,7 @@
 import type { NextConfig } from "next"
 
+import { clientsRedirects } from "./lib/clients"
+
 const securityHeaders = [
   {
     key: "X-Frame-Options",
@@ -61,6 +63,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...clientsRedirects(),
       {
         source: "/",
         destination: "/en",

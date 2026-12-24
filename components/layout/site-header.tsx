@@ -10,6 +10,7 @@ import { ArrowUpRightIcon, LanguagesIcon } from "lucide-react"
 
 import { AnuLogo } from "@/components/brand/anu-logo"
 import { MobileNavSheet } from "@/components/navigation/mobile-nav-sheet"
+import { NavigationLink } from "@/components/navigation/navigation-link"
 import { getNavigationItems } from "@/lib/navigation"
 import { siteCopy } from "@/lib/content/site-copy"
 import { type Locale, localizedPath, switchLocalePath } from "@/lib/i18n"
@@ -350,9 +351,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 const isCurrent = activeId === item.title
 
                 return (
-                  <Link
+                  <NavigationLink
                     key={item.title}
-                    href={item.href}
+                    item={item}
                     aria-current={isCurrent ? "page" : undefined}
                     data-nav-id={item.title}
                     onMouseEnter={() => setPreviewId(item.title)}
@@ -370,7 +371,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     )}
                   >
                     {item.title}
-                  </Link>
+                  </NavigationLink>
                 )
               })}
 
