@@ -2,7 +2,7 @@
 # Runs ON anu-cloud-01 (called by deploy/deploy.sh). Builds the release, starts it behind Traefik, checks it.
 # Persistent state lives outside the source copy, in ~/anu-website:
 #   site.env  secrets (RESEND_API_KEY, ASSESSMENT_*; SANITY_* optional), chmod 600, never in git
-# The Traefik host rule is deploy/hosts, in git (one line).
+# The Traefik host rule is deploy/hosts, in git (one line); deploy/hosts-live once ~/anu-website/live exists (live.sh).
 set -euo pipefail
 RELEASE="$1"
 HOME_DIR="$HOME/anu-website"
@@ -16,7 +16,8 @@ fi
 cp "$HOME_DIR/site.env" site.env
 
 export RELEASE
-export SITE_HOSTS="$(tr -d '\n' < hosts)"
+HOSTS=hosts; [ -f "$HOME_DIR/live" ] && HOSTS=hosts-live
+export SITE_HOSTS="$(tr -d '\n' < "$HOSTS")"
 # the resolver name Coolify gave Traefik
 export CERT_RESOLVER="$(docker inspect coolify-proxy --format '{{join .Args " "}}' | grep -o 'certificatesresolvers\.[a-zA-Z0-9_-]*' | head -1 | cut -d. -f2)"
 CERT_RESOLVER="${CERT_RESOLVER:-letsencrypt}"
@@ -34,9 +35,9 @@ done
 echo "container health: $state"
 
 # through Traefik, for each host in the rule
-for h in $(grep -o 'Host(`[^`]*`)' hosts | sed 's/Host(`\(.*\)`)/\1/'); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' --resolve "$h:443:127.0.0.1" "https://$h/en" -k || true)"
-  echo "https://$h/en -> $code"
+for h in $(grep -o 'Host(`[^`]*`)' "$HOSTS" | sed 's/Host(`\(.*\)`)/\1/'); do
+  code="$(curl -s -o /dev/null -w '%{http_code}' --resolve "$h:443:127.0.0.1" "https://$h/en/services" -k || true)"
+  echo "https://$h/en/services -> $code"
 done
 
 # keep the newest 3 release images (rollback: RELEASE=<old> docker compose up -d web)

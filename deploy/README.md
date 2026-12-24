@@ -11,6 +11,8 @@ the DNS is switched, so either one can serve the site.
 | `hosts` | the Traefik rule in use, one line |
 | `hosts-live` | the rule from the switch on: today's pages beside the new website |
 | `deploy.sh` | run on your PC: ships the committed HEAD over one SSH connection, builds and starts it on the server |
+| `live.sh`, `remote-live.sh` | the switch to www.anu.ltd, once, after the DNS |
+| `server.sh` | how the server is reached |
 | `remote-deploy.sh` | runs on the server: build, start, health check, check each host through Traefik, keep 3 releases |
 
 ## Deploy
@@ -20,7 +22,7 @@ the DNS is switched, so either one can serve the site.
 bash deploy/deploy.sh
 ```
 
-It needs the WSL key `/home/lenovo/.ssh/anu_cloud_ed25519` for `anu-operator@65.21.246.142` (override with
+It needs the WSL key `/home/lenovo/.ssh/anu_cloud_ed25519` for `anu-operator@10.8.0.1` (VPN on; override with
 `ANU_WEBSITE_KEY` / `ANU_WEBSITE_SSH`). It prints `container health: healthy` and `https://<host>/en -> 200` per host.
 
 Staging address (works now, any time): **https://site.brain.anu.ltd/en** (`*.brain.anu.ltd` already points at the server).
@@ -42,7 +44,8 @@ After changing it, run `bash deploy/deploy.sh` again (or, on the server, `cd ~/a
 ## Switch anu.ltd from Vercel to the server
 
 The new website (ANU in Ur, repo `anu-3d-lab`, compose project `ur-site`) becomes the front of www.anu.ltd. This
-container keeps answering today's pages (`/en`, `/ar`, insights, industries, the form, `robots.txt`, `sitemap.xml`), so
+container keeps answering today's pages (all below `/en/` and `/ar/`, the form, `robots.txt`, `sitemap.xml`; `/en` and `/ar`
+themselves lead to the new front), so
 that no link and no search result is lost. `deploy/hosts-live` is the rule for that: longer than the new site's
 ``Host(`www.anu.ltd`)``, so Traefik asks it first. `anu.ltd` without www is sent on to www here.
 
@@ -55,11 +58,9 @@ certificate. Every step waits for the owner's own word.
 3. The owner lowers the TTL of `anu.ltd` and `www.anu.ltd` in Squarespace, values unchanged, and the old TTL (4 hours) passes.
 4. DNS: `anu.ltd` A -> `65.21.246.142` (was `76.76.21.21`); `www` CNAME `cname.vercel-dns.com` goes, `www` A ->
    `65.21.246.142` comes. MX, TXT, `*.brain` and `my` stay as they are.
-5. At once, as soon as the name servers of the domain answer the new address, on the server:
-   `cd ~/anu-website/src/deploy && RELEASE=<current tag> SITE_HOSTS="$(cat hosts-live)" docker compose up -d web`,
-   and the new site's own start for `www.anu.ltd`. Then https://www.anu.ltd/, /en, /ar, /sitemap.xml and https://anu.ltd/.
-6. Put the line of `hosts-live` into `hosts` and commit, so that the next deploy keeps it.
-7. Vercel stays untouched for a week as the way back. Then the owner removes its domains and the project.
+5. At once: `bash deploy/live.sh` here, and `playcanvas/deploy/live.sh` in the new site's repo. Ours refuses until the
+   domain's own name servers answer the new address. It holds for every later deploy.
+6. Vercel stays untouched for a week as the way back. Then the owner removes its domains and the project.
 
 Rollback: point the two DNS records back at Vercel (`76.76.21.21`, and CNAME `cname.vercel-dns.com` for www).
 On the server, to undo a bad release: `cd ~/anu-website/src/deploy && RELEASE=<older tag> SITE_HOSTS="$(cat hosts)" docker compose up -d web`

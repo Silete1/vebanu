@@ -9,12 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pageUpdatedAt = new Date("2026-08-18")
   const pages = [
     {
-      path: "/",
-      lastModified: pageUpdatedAt,
-      changeFrequency: "monthly" as const,
-      priority: 1,
-    },
-    {
       path: "/services",
       lastModified: pageUpdatedAt,
       changeFrequency: "monthly" as const,
@@ -46,7 +40,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]
 
-  return pages.flatMap((page) => {
+  // The front page is the new website's (deploy/README.md): one address, both languages
+  const front = {
+    url: `${siteUrl}/`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly" as const,
+    priority: 1,
+  }
+
+  const articles = pages.flatMap((page) => {
     const languages = {
       "en-IQ": `${siteUrl}${localizedPath("en", page.path)}`,
       "ar-IQ": `${siteUrl}${localizedPath("ar", page.path)}`,
@@ -61,4 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }))
   })
+
+  return [front, ...articles]
 }
