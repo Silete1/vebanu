@@ -8,7 +8,8 @@ the DNS is switched, so either one can serve the site.
 |---|---|
 | `Dockerfile` | Next.js standalone build, Node 24 alpine, port 3000, health check |
 | `docker-compose.yml` | project `anu-website` on the `coolify` network, Traefik labels, http→https, gzip, anu.ltd→www |
-| `hosts` | the Traefik host rule, one line. The only thing to change at the switch |
+| `hosts` | the Traefik rule in use, one line |
+| `hosts-live` | the rule from the switch on: today's pages beside the new website |
 | `deploy.sh` | run on your PC: ships the committed HEAD over one SSH connection, builds and starts it on the server |
 | `remote-deploy.sh` | runs on the server: build, start, health check, check each host through Traefik, keep 3 releases |
 
@@ -40,20 +41,27 @@ After changing it, run `bash deploy/deploy.sh` again (or, on the server, `cd ~/a
 
 ## Switch anu.ltd from Vercel to the server
 
-1. Put the secrets in `site.env` (above), and send one test from the form on the staging address.
-2. In the DNS (anu.ltd uses Google Cloud DNS, `ns-cloud-c1..c4.googledomains.com`): lower the TTL of `anu.ltd` and
-   `www.anu.ltd` to 300 a day before, if you can.
-3. Edit `deploy/hosts` to
-   ``Host(`site.brain.anu.ltd`) || Host(`anu.ltd`) || Host(`www.anu.ltd`)``,
-   commit, and run `bash deploy/deploy.sh`. Nothing changes for visitors yet: DNS still points at Vercel.
-4. Change the DNS records:
-   - `anu.ltd` A → `65.21.246.142` (replaces Vercel's `76.76.21.21`)
-   - `www.anu.ltd` → A `65.21.246.142`, or CNAME `anu.ltd.` (replaces the Vercel CNAME)
-5. When `nslookup www.anu.ltd` gives 65.21.246.142, open https://www.anu.ltd and https://anu.ltd (it should land on
-   www). Traefik gets the certificates on the first visit, so the first few seconds can show a certificate warning.
-6. Keep the Vercel project for a week as the fallback, then remove its domains.
+The new website (ANU in Ur, repo `anu-3d-lab`, compose project `ur-site`) becomes the front of www.anu.ltd. This
+container keeps answering today's pages (`/en`, `/ar`, insights, industries, the form, `robots.txt`, `sitemap.xml`), so
+that no link and no search result is lost. `deploy/hosts-live` is the rule for that: longer than the new site's
+``Host(`www.anu.ltd`)``, so Traefik asks it first. `anu.ltd` without www is sent on to www here.
 
-Rollback: point the two DNS records back at Vercel (`76.76.21.21`, and `cname.vercel-dns.com` for www).
+**DNS comes before the live rule.** Traefik asks for a certificate when a rule appears, and gets none while the name
+still points at Vercel. The site has sent HSTS for two years ahead, so a returning visitor cannot pass a missing
+certificate. Every step waits for the owner's own word.
+
+1. Put the secrets in `site.env` (above), deploy as above, and send one test from the form on the staging address.
+2. The new site stands on the server under its own staging address, tested.
+3. The owner lowers the TTL of `anu.ltd` and `www.anu.ltd` in Squarespace, values unchanged, and the old TTL (4 hours) passes.
+4. DNS: `anu.ltd` A -> `65.21.246.142` (was `76.76.21.21`); `www` CNAME `cname.vercel-dns.com` goes, `www` A ->
+   `65.21.246.142` comes. MX, TXT, `*.brain` and `my` stay as they are.
+5. At once, as soon as the name servers of the domain answer the new address, on the server:
+   `cd ~/anu-website/src/deploy && RELEASE=<current tag> SITE_HOSTS="$(cat hosts-live)" docker compose up -d web`,
+   and the new site's own start for `www.anu.ltd`. Then https://www.anu.ltd/, /en, /ar, /sitemap.xml and https://anu.ltd/.
+6. Put the line of `hosts-live` into `hosts` and commit, so that the next deploy keeps it.
+7. Vercel stays untouched for a week as the way back. Then the owner removes its domains and the project.
+
+Rollback: point the two DNS records back at Vercel (`76.76.21.21`, and CNAME `cname.vercel-dns.com` for www).
 On the server, to undo a bad release: `cd ~/anu-website/src/deploy && RELEASE=<older tag> SITE_HOSTS="$(cat hosts)" docker compose up -d web`
 (`docker images anu-website` lists the 3 kept tags).
 

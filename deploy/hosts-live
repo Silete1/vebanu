@@ -1,0 +1,1 @@
+Host(`site.brain.anu.ltd`) || Host(`anu.ltd`) || (Host(`www.anu.ltd`) && PathRegexp(`^/(en|ar|_next|services|industries|insights|my|odoo-snapshot|share)(/|$)|^/(hero-[^/]+|robots\.txt|sitemap\.xml|favicon\.ico|icon\.png|apple-icon\.png)$`))
