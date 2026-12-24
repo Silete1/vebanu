@@ -44,25 +44,25 @@ After changing it, run `bash deploy/deploy.sh` again (or, on the server, `cd ~/a
 ## Switch anu.ltd from Vercel to the server
 
 The new website (ANU in Ur, repo `anu-3d-lab`, compose project `ur-site`) becomes the front of www.anu.ltd. This
-container keeps answering today's pages (all below `/en/` and `/ar/`, the form, `robots.txt`, `sitemap.xml`; `/en` and `/ar`
-themselves lead to the new front), so
-that no link and no search result is lost. `deploy/hosts-live` is the rule for that: longer than the new site's
+container keeps answering today's pages (all below `/en/` and `/ar/`, `robots.txt`, `sitemap.xml`; `/en` and `/ar` themselves
+lead to the new front), so that no link and no search result is lost. `deploy/hosts-live` is the rule for that: longer than the new site's
 ``Host(`www.anu.ltd`)``, so Traefik asks it first. `anu.ltd` without www is sent on to www here.
 
 **DNS comes before the live rule.** Traefik asks for a certificate when a rule appears, and gets none while the name
 still points at Vercel. The site has sent HSTS for two years ahead, so a returning visitor cannot pass a missing
 certificate. Every step waits for the owner's own word.
 
-1. Put the secrets in `site.env` (above), deploy as above, and send one test from the form on the staging address.
+1. Deploy as above; look at the pages on the staging address. No secret is needed for the switch: the form stands only on
+   the old front page (`/en`, `/ar`), which the new site replaces. Links to it (`/en#assessment`) lead to the new front.
 2. The new site stands on the server under its own staging address, tested.
 3. The owner lowers the TTL of `anu.ltd` and `www.anu.ltd` in Squarespace, values unchanged, and the old TTL (4 hours) passes.
-4. DNS: `anu.ltd` A -> `65.21.246.142` (was `76.76.21.21`); `www` CNAME `cname.vercel-dns.com` goes, `www` A ->
-   `65.21.246.142` comes. MX, TXT, `*.brain` and `my` stay as they are.
+4. DNS, two values edited, no record added or deleted: `anu.ltd` A -> `65.21.246.142` (was `76.76.21.21`); `www` CNAME ->
+   `anu.ltd` (was `cname.vercel-dns.com`). MX, TXT, `*.brain` and `my` stay as they are.
 5. At once: `bash deploy/live.sh` here, and `playcanvas/deploy/live.sh` in the new site's repo. Ours refuses until the
    domain's own name servers answer the new address. It holds for every later deploy.
 6. Vercel stays untouched for a week as the way back. Then the owner removes its domains and the project.
 
-Rollback: point the two DNS records back at Vercel (`76.76.21.21`, and CNAME `cname.vercel-dns.com` for www).
+Rollback: put the two old DNS values back (`76.76.21.21`, and `cname.vercel-dns.com` for www).
 On the server, to undo a bad release: `cd ~/anu-website/src/deploy && RELEASE=<older tag> SITE_HOSTS="$(cat hosts)" docker compose up -d web`
 (`docker images anu-website` lists the 3 kept tags).
 
