@@ -1,3 +1,4 @@
+import { anuContact } from "@/lib/contact"
 import type { Locale } from "@/lib/i18n"
 import { localizedPath } from "@/lib/i18n"
 import { siteCopy } from "@/lib/content/site-copy"
@@ -46,6 +47,11 @@ export function getNavigationItems(locale: Locale): NavigationItem[] {
       title: copy.contact,
       href: localizedPath(locale, "/contact"),
       available: false,
+    },
+    {
+      title: copy.clients,
+      href: anuContact.clientsHref,
+      available: true,
     },
   ]
 }
