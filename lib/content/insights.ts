@@ -105,7 +105,7 @@ export const insights: Insight[] = [
       {
         heading: localize(
           "Control is designed before it is configured",
-          "يُصمم الضبط قبل التهيئة"
+          "يصمم الضبط قبل التهيئة"
         ),
         body: localize(
           "The durable sequence is to map the current work, expose control gaps, define the future process and only then configure roles, permissions, approvals and reports in the ERP.",
@@ -138,7 +138,7 @@ export const insights: Insight[] = [
       {
         heading: localize(
           "Accuracy is created at every movement",
-          "الدقة تُبنى مع كل حركة"
+          "الدقة تبنى مع كل حركة"
         ),
         body: localize(
           "The stock balance is the result of dozens of daily actions. Receiving without verification, undocumented transfers and delayed consumption entries all weaken the number managers rely on.",
@@ -226,7 +226,7 @@ export const insights: Insight[] = [
         ),
         body: localize(
           "Chat approvals are separated from the transaction, the budget and the final outcome. Teams later reconstruct the decision from screenshots and memory.",
-          "تنفصل موافقات المحادثة عن المعاملة والميزانية والنتيجة النهائية، ثم تعيد الفرق بناء القرار لاحقاً من لقطات الشاشة والذاكرة."
+          "تنفصل موافقات المحادثة عن المعاملة والميزانية والنتيجة النهائية، ثم تعيد الفرق بناء القرار لاحقا من لقطات الشاشة والذاكرة."
         ),
       },
       {
@@ -249,7 +249,7 @@ export const insights: Insight[] = [
     slug: "when-odoo-customization-solves-the-wrong-problem",
     summary: localize(
       "Customization is sometimes justified. But code often becomes a costly substitute for a missing policy, unclear responsibility or an undisciplined exception.",
-      "قد يكون التخصيص مبرراً أحياناً، لكن الكود كثيراً ما يصبح بديلاً مكلفاً عن سياسة مفقودة أو مسؤولية غير واضحة أو استثناء غير منضبط."
+      "قد يكون التخصيص مبررا أحيانا، لكن الكود كثيرا ما يصبح بديلا مكلفا عن سياسة مفقودة أو مسؤولية غير واضحة أو استثناء غير منضبط."
     ),
     category: "Odoo ERP",
     contentType: "Analysis",
@@ -264,11 +264,11 @@ export const insights: Insight[] = [
       {
         heading: localize(
           "Diagnose the request behind the request",
-          "شخّص الطلب خلف الطلب"
+          "شخص الطلب خلف الطلب"
         ),
         body: localize(
           "A customization request often describes a symptom. Before estimating code, identify the decision, role or process rule the request is trying to protect.",
-          "يصف طلب التخصيص غالباً عرضاً للمشكلة. قبل تقدير الكود حدد القرار أو الدور أو قاعدة العملية التي يحاول الطلب حمايتها."
+          "يصف طلب التخصيص غالبا عرضا للمشكلة. قبل تقدير الكود حدد القرار أو الدور أو قاعدة العملية التي يحاول الطلب حمايتها."
         ),
       },
       {
@@ -291,7 +291,7 @@ export const insights: Insight[] = [
     slug: "how-process-mapping-reduces-erp-implementation-risk",
     summary: localize(
       "A process map makes handoffs, decisions and missing controls visible early—when they are still inexpensive to resolve and easy to test with users.",
-      "يجعل رسم العمليات نقاط التسليم والقرارات والضوابط المفقودة مرئية مبكراً، حين يكون حلها أقل تكلفة وأسهل للاختبار مع المستخدمين."
+      "يجعل رسم العمليات نقاط التسليم والقرارات والضوابط المفقودة مرئية مبكرا، حين يكون حلها أقل تكلفة وأسهل للاختبار مع المستخدمين."
     ),
     category: "Operations",
     contentType: "Field Note",
@@ -310,7 +310,7 @@ export const insights: Insight[] = [
         ),
         body: localize(
           "Departments usually understand their own tasks but not the evidence the next team needs. Mapping exposes these gaps before they become configuration changes during testing.",
-          "تفهم الأقسام مهامها عادة لكنها لا تفهم دائماً الدليل الذي يحتاجه الفريق التالي. يكشف الرسم هذه الفجوات قبل أن تتحول إلى تغييرات في التهيئة أثناء الاختبار."
+          "تفهم الأقسام مهامها عادة لكنها لا تفهم دائما الدليل الذي يحتاجه الفريق التالي. يكشف الرسم هذه الفجوات قبل أن تتحول إلى تغييرات في التهيئة أثناء الاختبار."
         ),
       },
       {
@@ -320,7 +320,7 @@ export const insights: Insight[] = [
         ),
         body: localize(
           "Useful maps show triggers, accountable roles, approvals, exceptions, system evidence and completion criteria—not just a sequence of departmental boxes.",
-          "تُظهر الخرائط المفيدة المحفزات والأدوار المسؤولة والموافقات والاستثناءات وأدلة النظام ومعايير الإكمال، لا مجرد تسلسل مربعات الأقسام."
+          "تظهر الخرائط المفيدة المحفزات والأدوار المسؤولة والموافقات والاستثناءات وأدلة النظام ومعايير الإكمال، لا مجرد تسلسل مربعات الأقسام."
         ),
       },
     ],
@@ -358,7 +358,7 @@ export const insights: Insight[] = [
       {
         heading: localize(
           "One source requires one governance model",
-          "المصدر الواحد يحتاج نموذج حوكمة واحداً"
+          "المصدر الواحد يحتاج نموذج حوكمة واحدا"
         ),
         body: localize(
           "Integration helps, but ownership matters more. Each critical record needs a clear creator, approval rule, correction path and reporting definition.",
@@ -375,7 +375,7 @@ export const insights: Insight[] = [
     slug: "why-digital-transformation-fails-without-operational-ownership",
     summary: localize(
       "Technology teams can deliver a platform, but only operating leaders can own the rules, adoption and daily evidence that make transformation durable.",
-      "تستطيع فرق التقنية تسليم المنصة، لكن قادة التشغيل وحدهم يملكون القواعد والتبني والأدلة اليومية التي تجعل التحول مستداماً."
+      "تستطيع فرق التقنية تسليم المنصة، لكن قادة التشغيل وحدهم يملكون القواعد والتبني والأدلة اليومية التي تجعل التحول مستداما."
     ),
     category: "Digital Transformation",
     contentType: "Field Note",

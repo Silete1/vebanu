@@ -14,7 +14,7 @@ export const countryCodes: CountryDialCode[] = [
   { iso: "KW", code: "+965", flag: "🇰🇼", name: "Kuwait", nameAr: "الكويت" },
   { iso: "QA", code: "+974", flag: "🇶🇦", name: "Qatar", nameAr: "قطر" },
   { iso: "BH", code: "+973", flag: "🇧🇭", name: "Bahrain", nameAr: "البحرين" },
-  { iso: "OM", code: "+968", flag: "🇴🇲", name: "Oman", nameAr: "عُمان" },
+  { iso: "OM", code: "+968", flag: "🇴🇲", name: "Oman", nameAr: "عمان" },
   { iso: "JO", code: "+962", flag: "🇯🇴", name: "Jordan", nameAr: "الأردن" },
   { iso: "LB", code: "+961", flag: "🇱🇧", name: "Lebanon", nameAr: "لبنان" },
   { iso: "SY", code: "+963", flag: "🇸🇾", name: "Syria", nameAr: "سوريا" },

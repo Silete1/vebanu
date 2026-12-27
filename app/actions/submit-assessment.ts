@@ -108,9 +108,9 @@ function validateAssessment(formData: FormData) {
     },
     ar: {
       nameShort: "أدخل اسمك.",
-      nameLong: "يجب ألا يتجاوز الاسم 80 حرفاً.",
-      phoneShort: "أدخل رقم هاتف صحيحاً.",
-      phoneLong: "يجب ألا يتجاوز رقم الهاتف 15 رقماً.",
+      nameLong: "يجب ألا يتجاوز الاسم 80 حرفا.",
+      phoneShort: "أدخل رقم هاتف صحيحا.",
+      phoneLong: "يجب ألا يتجاوز رقم الهاتف 15 رقما.",
     },
   }[locale]
 
@@ -164,9 +164,9 @@ export async function submitAssessment(
       received: "تم استلام بياناتك.",
       check: "راجع الحقول المحددة وحاول مرة أخرى.",
       rateLimited: `تم إرسال عدد كبير من الطلبات. يرجى الانتظار بضع دقائق أو التواصل مع أنو عبر واتساب أو الاتصال على ${arabicPhoneDisplay}.`,
-      unavailable: `الطلبات الإلكترونية غير متاحة مؤقتاً. راسل أنو عبر واتساب أو اتصل على ${arabicPhoneDisplay}.`,
+      unavailable: `الطلبات الإلكترونية غير متاحة مؤقتا. راسل أنو عبر واتساب أو اتصل على ${arabicPhoneDisplay}.`,
       failed: `تعذر إرسال طلبك. راسل أنو عبر واتساب أو اتصل على ${arabicPhoneDisplay}.`,
-      success: "تم استلام بياناتك. ستتواصل معك أنو قريباً.",
+      success: "تم استلام بياناتك. ستتواصل معك أنو قريبا.",
     },
   }[locale]
 

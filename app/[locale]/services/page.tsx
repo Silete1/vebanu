@@ -19,7 +19,7 @@ export async function generateMetadata({
 
   const description =
     locale === "ar"
-      ? "تعيد أنو تصميم العمليات والموافقات والمخزون والمالية والتقارير ثم تطبّق نظام Odoo ERP للشركات في العراق."
+      ? "تعيد أنو تصميم العمليات والموافقات والمخزون والمالية والتقارير ثم تطبق نظام Odoo ERP للشركات في العراق."
       : "ANU redesigns operating control, then implements Odoo ERP around workflows, approvals, inventory, finance, reporting, and management visibility."
 
   return pageMetadata({
